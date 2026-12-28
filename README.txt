@@ -19,7 +19,8 @@ wymagana. Utwórz venv i zainstaluj zależności:
 Uruchom pełny benchmark i wygeneruj raport:
 
     .\.venv\Scripts\python.exe benchmark.py --jobs 4
-    .\.venv\Scripts\python.exe create_report.py --publication-commit "SHA commita publikacji"
+    $publicationCommit = git rev-parse HEAD
+    .\.venv\Scripts\python.exe create_report.py --publication-commit $publicationCommit
 
 Pełny benchmark wykonuje zewnętrzną CV 5-fold x 2 powtórzenia, zagnieżdżone strojenie
 3-fold dla 42 konfiguracji i 160 kandydatów. Wybrana konfiguracja jest zapisywana do

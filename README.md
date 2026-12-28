@@ -16,7 +16,8 @@ W PowerShell, z bieżącym katalogiem ustawionym na `Turniej_Wine`:
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe benchmark.py --jobs 4
-.\.venv\Scripts\python.exe create_report.py --publication-commit "SHA commita publikacji"
+$publicationCommit = git rev-parse HEAD
+.\.venv\Scripts\python.exe create_report.py --publication-commit $publicationCommit
 ```
 
 Pełny benchmark wykonuje zewnętrzną CV 5-fold × 2 powtórzenia, zagnieżdżone strojenie
