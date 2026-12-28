@@ -274,6 +274,7 @@ def build_report(
     scaling = _load_csv(results / "scaling.csv")
     test_results = _load_csv(results / "test_results.csv")
     predictions = _load_csv(results / "predictions.csv")
+    oof_predictions = predictions[predictions["partition"] == "OOF"].copy()
     configs = _load_csv(results / "configurations.csv")
     registry = _load_csv(results / "classifier_registry.csv")
     splits = _load_csv(results / "splits.csv")
@@ -492,8 +493,20 @@ def build_report(
     _add_figure(doc, results / "figures", "08_oof_confusion.png", 8)
     doc.add_paragraph(
         "OOF składa się z 284 predykcji, bo każda z 142 próbek development trafia do walidacji "
-        "dwukrotnie; obserwacje nie są niezależne."
+        "dwukrotnie; obserwacje nie są niezależne. Liczebność per klasa w poniższej tabeli "
+        "obejmuje oba przebiegi walidacji."
     )
+    oof_precision, oof_recall, oof_f1, oof_support = precision_recall_fscore_support(
+        oof_predictions["y_true"],
+        oof_predictions["y_pred"],
+        labels=[0, 1, 2],
+        zero_division=0,
+    )
+    _add_table(doc, ["Klasa", "Precision OOF", "Recall OOF", "F1 OOF", "Liczba OOF"], [
+        [label, _format(oof_precision[label], 4), _format(oof_recall[label], 4),
+         _format(oof_f1[label], 4), int(oof_support[label])]
+        for label in range(3)
+    ])
     _add_figure(doc, results / "figures", "09_test_confusion.png", 9)
     doc.add_paragraph(
         "Luka trening-walidacja jest jednym z sygnałów, a nie dowodem przeuczenia; wynik 100% "
