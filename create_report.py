@@ -253,6 +253,7 @@ def build_report(
     instructor: str,
     repository: str,
     archive: str,
+    publication_commit: str,
 ) -> Path:
     _save_figures(results, results / "figures")
     stats = _load_csv(results / "data_stats.csv")
@@ -409,6 +410,11 @@ def build_report(
         "development i jedną ocenę na 36 próbkach testowych. W preprocessing wszystkie skalery "
         "oraz dyskretyzacja są dopasowywane w Pipeline wewnątrz foldów; modele stacking/calibration "
         "mają pipeline'y wewnętrzne."
+    )
+    doc.add_paragraph(
+        f"Commit publikacji kodu: {publication_commit}. Repozytorium Git utworzono po "
+        "zamrożeniu wyboru i ocenie testowej, więc ten commit identyfikuje opublikowany stan "
+        "projektu, a nie stan repozytorium w chwili zamrożenia."
     )
     doc.add_paragraph(
         f"Środowisko wykonania: Python {metadata['python']}, scikit-learn "
@@ -603,6 +609,7 @@ def main() -> None:
     parser.add_argument("--instructor", default="[uzupełnij: prowadzący]")
     parser.add_argument("--repository", default="[uzupełnij: link do repozytorium]")
     parser.add_argument("--archive", default="Turniej_Wine.zip")
+    parser.add_argument("--publication-commit", default="[nie podano]")
     args = parser.parse_args()
     output = build_report(
         args.results,
@@ -612,6 +619,7 @@ def main() -> None:
         args.instructor,
         args.repository,
         args.archive,
+        args.publication_commit,
     )
     print(f"Report written to {output.resolve()}")
 
