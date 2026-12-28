@@ -24,6 +24,10 @@ from sklearn.metrics import confusion_matrix, precision_recall_fscore_support
 
 
 CLASS_LABELS = ["0", "1", "2"]
+REPORT_AUTHOR = "Maciej Grochowski"
+REPORT_INDEX = "66190"
+REPORT_INSTRUCTOR = "mgr inż. Jakub Krawczyk"
+REPORT_REPOSITORY = "https://github.com/MacieyUBB/Turniej-Wine"
 FIGURE_NAMES = {
     "01_classes.png": "Rozkład klas w części development i w zbiorze testowym.",
     "02_correlation.png": "Macierz korelacji cech wyliczona wyłącznie dla development.",
@@ -248,10 +252,6 @@ def _add_bullet(document, text: str):
 def build_report(
     results: Path,
     report_path: Path,
-    author: str,
-    index_no: str,
-    instructor: str,
-    repository: str,
     archive: str,
     publication_commit: str,
 ) -> Path:
@@ -308,10 +308,10 @@ def build_report(
     subtitle.runs[0].font.size = Pt(16)
     doc.add_paragraph()
     for line in (
-        f"Autor: {author}",
-        f"Numer indeksu: {index_no}",
-        f"Repozytorium: {repository}\nArchiwum: {archive}",
-        f"Prowadzący: {instructor}",
+        f"Autor: {REPORT_AUTHOR}",
+        f"Numer indeksu: {REPORT_INDEX}",
+        f"Repozytorium: {REPORT_REPOSITORY}\nArchiwum: {archive}",
+        f"Prowadzący: {REPORT_INSTRUCTOR}",
         f"Data: {pd.Timestamp.now().date().isoformat()}",
     ):
         paragraph = doc.add_paragraph(line)
@@ -654,23 +654,12 @@ def main() -> None:
         type=Path,
         default=Path("raport/Grochowski_Maciej - Turniej_Wine_Raport.docx"),
     )
-    parser.add_argument("--author", default="Maciej Grochowski")
-    parser.add_argument("--index", default="66190")
-    parser.add_argument("--instructor", default="mgr inż. Jakub Krawczyk")
-    parser.add_argument(
-        "--repository",
-        default="https://github.com/MacieyUBB/Turniej-Wine",
-    )
     parser.add_argument("--archive", default="Turniej_Wine.zip")
     parser.add_argument("--publication-commit", default="[nie podano]")
     args = parser.parse_args()
     output = build_report(
         args.results,
         args.out,
-        args.author,
-        args.index,
-        args.instructor,
-        args.repository,
         args.archive,
         args.publication_commit,
     )
