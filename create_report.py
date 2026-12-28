@@ -406,7 +406,8 @@ def build_report(
     )
     doc.add_paragraph(
         f"Zamrożony wybór: {winner}. Czas zamrożenia: {frozen['frozen_at']}; commit Git: "
-        f"{frozen['git_commit']}; SHA-256 benchmark.py: {frozen['benchmark_sha256']}. "
+        f"{frozen['git_commit']}; SHA-256 pliku benchmark.py z chwili eksperymentu: "
+        f"{frozen['benchmark_sha256']}. "
         "Następnie wykonano 5-fold GridSearchCV na 142 próbkach development, refit na całym "
         "development i jedną ocenę na 36 próbkach testowych. W preprocessing wszystkie skalery "
         "oraz dyskretyzacja są dopasowywane w Pipeline wewnątrz foldów; modele stacking/calibration "

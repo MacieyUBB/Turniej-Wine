@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 import time
 import warnings
@@ -460,6 +461,27 @@ def _scaling_experiment(X_dev, y_dev, outer_splits) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _git_commit() -> str:
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "HEAD"],
+            cwd=Path(__file__).resolve().parent,
+            capture_output=True,
+            check=False,
+            encoding="utf-8",
+        )
+    except FileNotFoundError:
+        return "not available: Git executable not found"
+    if result.returncode != 0:
+        if "not a git repository" in result.stderr.lower():
+            return "not available: the workspace is not a Git repository"
+        return f"not available: git rev-parse failed ({result.stderr.strip()})"
+    commit = result.stdout.strip()
+    if not commit:
+        raise RuntimeError("git rev-parse HEAD returned an empty commit identifier.")
+    return commit
+
+
 def run(out: Path, jobs: int = 1, smoke: bool = False) -> None:
     _validate_configs()
     registry = _api_registry()
@@ -590,7 +612,7 @@ def run(out: Path, jobs: int = 1, smoke: bool = False) -> None:
         "ranking_rule": "mean external F1_macro descending, then mean accuracy descending, then configuration name ascending",
         "selection_data": "development only; 5-fold x 2 repeats, random_state=2026",
         "test_evaluation_started_after_freeze": True,
-        "git_commit": "not available: the workspace is not a Git repository",
+        "git_commit": _git_commit(),
         "benchmark_sha256": benchmark_hash,
         "scikit_learn": sklearn.__version__,
     }
