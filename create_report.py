@@ -80,7 +80,7 @@ def _save_figures(results: Path, figures: Path) -> None:
     ax.set_xticks(range(len(corr.columns)), corr.columns, rotation=75, ha="right", fontsize=8)
     ax.set_yticks(range(len(corr.columns)), corr.columns, fontsize=8)
     ax.set_title("Korelacje cech (development)")
-    fig.colorbar(image, ax=ax, label="Wspolczynnik korelacji Pearsona")
+    fig.colorbar(image, ax=ax, label="Współczynnik korelacji Pearsona")
     fig.tight_layout()
     fig.savefig(figures / "02_correlation.png", dpi=180)
     plt.close(fig)
@@ -108,7 +108,7 @@ def _save_figures(results: Path, figures: Path) -> None:
             name = standardized.columns[index]
             ax.boxplot(standardized[name], orientation="vertical", showfliers=True)
             ax.set_title(name, fontsize=8)
-            ax.set_ylabel("Wartosc z-score", fontsize=7)
+            ax.set_ylabel("Wartość z-score", fontsize=7)
             ax.tick_params(axis="both", labelsize=7)
         else:
             ax.axis("off")
@@ -214,7 +214,7 @@ def _grid_display(value: str) -> str:
     )
 
 
-def _add_table(document, headers, rows, font_size=8):
+def _add_table(document, headers, rows, caption, font_size=8):
     table = document.add_table(rows=1, cols=len(headers))
     table.style = "Light Shading Accent 1"
     for index, text in enumerate(headers):
@@ -229,7 +229,7 @@ def _add_table(document, headers, rows, font_size=8):
             for paragraph in cell.paragraphs:
                 for run in paragraph.runs:
                     run.font.size = Pt(font_size)
-    document.add_paragraph()
+    document.add_paragraph(f"Tabela {len(document.tables)}. {caption}", style="Caption")
     return table
 
 
@@ -325,13 +325,19 @@ def build_report(
         "train_test_split(test_size=0.2, stratify=y, random_state=42); development zawiera 142 "
         "próbki, a test 36. Statystyki, korelacje i PCA poniżej dotyczą wyłącznie development."
     )
-    _add_table(doc, ["Cecha", "Średnia", "SD", "Min", "Max", "Q1", "Mediana", "Q3"], feature_rows, 7)
+    _add_table(
+        doc,
+        ["Cecha", "Średnia", "SD", "Min", "Max", "Q1", "Mediana", "Q3"],
+        feature_rows,
+        "Statystyki opisowe i kwartyle cech w części development.",
+        font_size=7,
+    )
     dev_counts = splits[splits["partition"] == "development"]["class"].value_counts().sort_index()
     test_counts = splits[splits["partition"] == "test"]["class"].value_counts().sort_index()
     _add_table(doc, ["Klasa", "Development", "Test"], [
         [label, int(dev_counts.get(label, 0)), int(test_counts.get(label, 0))]
         for label in range(3)
-    ])
+    ], "Liczebność klas w podziale development/test.")
     quality = stats[stats["category"] == "quality_development"].set_index("feature")["count"]
     doc.add_paragraph(
         f"Na development wykryto {int(quality['missing_values'])} braków oraz "
@@ -376,7 +382,7 @@ def build_report(
         _add_figure(doc, results / "figures", filename, number)
         doc.add_paragraph(explanation)
 
-    doc.add_heading("3. Klasyfikatory i protokol", level=1)
+    doc.add_heading("3. Klasyfikatory i protokół", level=1)
     doc.add_paragraph(
         f"Zarejestrowano {len(registry)} klas API z all_estimators(): "
         f"{int((registry['status'] == 'Przetestowana').sum())} testowanych i "
@@ -395,8 +401,13 @@ def build_report(
          int(row.candidate_count), str(row.rationale)]
         for row in configs.itertuples(index=False)
     ]
-    _add_table(doc, ["Konfiguracja", "API", "Preprocessing", "Siatka parametrów", "N",
-                     "Uzasadnienie"], config_rows, 6)
+    _add_table(
+        doc,
+        ["Konfiguracja", "API", "Preprocessing", "Siatka parametrów", "N", "Uzasadnienie"],
+        config_rows,
+        "Konfiguracje klasyfikatorów i przeszukiwane siatki parametrów.",
+        font_size=6,
+    )
     doc.add_paragraph(
         "Protokół: development/test 80/20 ze stratyfikacją i seed=42; zewnętrzna "
         "RepeatedStratifiedKFold 5-fold x 2, seed=2026 (10 podziałów, trening 113/114, walidacja "
@@ -434,13 +445,18 @@ def build_report(
         ], _format(row["f1_macro_sd_pp"], 2)]
         for row in ranking.to_dict(orient="records")
     ]
-    _add_table(doc, ["#","Model","Acc.","Prec. macro","Recall macro","F1 macro","SD F1 [pp]"],
-               cv_rows, 7)
+    _add_table(
+        doc,
+        ["#", "Model", "Acc.", "Prec. macro", "Recall macro", "F1 macro", "SD F1 [pp]"],
+        cv_rows,
+        "Wyniki zewnętrznej walidacji krzyżowej: średnie z 10 foldów i SD z ddof=1.",
+        font_size=7,
+    )
     _add_table(doc, ["Model zamrożony przed testem", "Accuracy test", "Precision macro",
                      "Recall macro", "F1 macro", "N test"], [[
         winner, _format(final["accuracy"], 4), _format(final["precision_macro"], 4),
         _format(final["recall_macro"], 4), _format(final["f1_macro"], 4), int(final["test_samples"])
-    ]])
+    ]], "Jednorazowy wynik zamrożonego modelu na zbiorze testowym.")
     doc.add_paragraph(
         "Accuracy to odsetek trafnych odpowiedzi; precision i recall macro są średnimi "
         "odpowiednich metryk klas z równymi wagami. F1 macro najpierw liczy F1 osobno dla każdej "
@@ -456,8 +472,13 @@ def build_report(
          _format(row.f1_macro_mean, 4), _format(row.tuned_minus_base_pp, 2)]
         for row in ranking.itertuples(index=False)
     ]
-    _add_table(doc, ["Konfiguracja", "Bazowe F1 CV", "Strojone F1 CV", "Zmiana [pp]"],
-               base_rows, 7)
+    _add_table(
+        doc,
+        ["Konfiguracja", "Bazowe F1 CV", "Strojone F1 CV", "Zmiana [pp]"],
+        base_rows,
+        "Porównanie modeli bazowych i strojonych na tych samych foldach.",
+        font_size=7,
+    )
     scale_summary = scaling.groupby(["label", "scaled"])["f1_macro"].mean().unstack()
     scale_rows = []
     for model, row in scale_summary.iterrows():
@@ -466,12 +487,12 @@ def build_report(
         scale_rows.append([model, _format(unscaled, 4), _format(scaled, 4),
                            _format((scaled - unscaled) * 100, 2)])
     _add_table(doc, ["Model", "Bez skalowania", "Ze skalowaniem", "Zmiana [pp]"],
-               scale_rows)
+               scale_rows, "Wpływ standaryzacji na KNN i SVC RBF przy tych samych foldach.")
     params = json.loads(str(final["best_params"]))
     _add_table(doc, ["Model", "Parametry końcowe", "Search + refit [s]", "Predykcja test [ms]"], [[
         winner, json.dumps(params, ensure_ascii=False), _format(final["final_search_seconds"], 2),
         _format(final["test_predict_ms"], 3)
-    ]])
+    ]], "Końcowe parametry zwycięskiej konfiguracji i orientacyjne czasy.")
     doc.add_paragraph(
         "Strojenie nie gwarantuje poprawy: wewnętrzna walidacja na małych próbach jest zmienna, "
         "a ograniczona siatka może nie obejmować korzystnych ustawień. gamma='scale' w SVC "
@@ -490,7 +511,7 @@ def build_report(
     _add_table(doc, ["Model", "F1 trening", "F1 walidacja", "Luka [pp]"], [
         [r.configuration, _format(r.train_f1, 4), _format(r.validation_f1, 4), _format(r.gap_pp, 2)]
         for r in gap.itertuples(index=False)
-    ], 7)
+    ], "Średnie F1 treningowe, walidacyjne i luka dla każdej konfiguracji.", font_size=7)
     _add_figure(doc, results / "figures", "08_oof_confusion.png", 8)
     doc.add_paragraph(
         "OOF składa się z 284 predykcji, bo każda z 142 próbek development trafia do walidacji "
@@ -507,7 +528,7 @@ def build_report(
         [label, _format(oof_precision[label], 4), _format(oof_recall[label], 4),
          _format(oof_f1[label], 4), int(oof_support[label])]
         for label in range(3)
-    ])
+    ], "Metryki per klasa dla 284 predykcji OOF z dwóch powtórzeń CV.")
     _add_figure(doc, results / "figures", "09_test_confusion.png", 9)
     doc.add_paragraph(
         "Luka trening-walidacja jest jednym z sygnałów, a nie dowodem przeuczenia; wynik 100% "
@@ -523,12 +544,13 @@ def build_report(
         [label, _format(precision[label], 4), _format(recall[label], 4),
          _format(f1[label], 4), int(support[label])]
         for label in range(3)
-    ])
+    ], "Metryki per klasa na zbiorze testowym.")
     errors = test_predictions[test_predictions["y_true"] != test_predictions["y_pred"]]
     _add_table(doc, ["sample_id", "Klasa prawdziwa", "Klasa przewidziana"], [
         [int(row.sample_id), int(row.y_true), int(row.y_pred)]
         for row in errors.itertuples(index=False)
-    ] or [["Brak błędnych predykcji", "-", "-"]])
+    ] or [["Brak błędnych predykcji", "-", "-"]],
+        "Błędne predykcje modelu na zbiorze testowym.")
 
     doc.add_heading("7. Wnioski i sprawozdanie", level=1)
     best = ranking.iloc[0]
@@ -562,16 +584,23 @@ def build_report(
         ["NumPy", metadata["numpy"]],
         ["pandas", metadata["pandas"]],
         ["matplotlib", metadata["matplotlib"]],
-        ["Polecenia", "python benchmark.py --jobs 4; python create_report.py"],
+        ["Procesor", "AMD Ryzen 5 3600, 6 rdzeni / 12 wątków"],
+        ["Polecenia", ".\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt; "
+         ".\\.venv\\Scripts\\python.exe benchmark.py --jobs 4; "
+         ".\\.venv\\Scripts\\python.exe create_report.py"],
         ["Zamrożenie", frozen["frozen_at"]],
         ["Kod", frozen["benchmark_sha256"]],
-    ])
-    doc.add_paragraph(
-        "Pliki: benchmark.py (rejestr, CV i wyniki), create_report.py (wykresy i raport), "
-        "requirements.txt (zależności), results/folds.csv (420 foldów), test_results.csv, "
-        "predictions.csv, data_stats.csv, splits.csv, ranking.csv, warnings.txt, "
-        "classifier_registry.csv, configurations.csv i figures/*.png."
-    )
+    ], "Środowisko, sprzęt i komendy odtworzenia.")
+    _add_table(doc, ["Plik / katalog", "Zawartość"], [
+        ["benchmark.py", "Rejestr modeli, walidacja krzyżowa, strojenie i zapis wyników."],
+        ["create_report.py", "Tabele, wykresy i generowanie raportu DOCX."],
+        ["requirements.txt", "Przypięte wersje bibliotek Pythona."],
+        ["results/*.csv", "Podziały, statystyki, konfiguracje, ranking, foldy, predykcje, skalowanie i wyniki testu."],
+        ["results/*.json", "Metadane uruchomienia oraz zamrożony wybór zwycięzcy."],
+        ["results/warnings.txt", "Ostrzeżenia z wykonania benchmarku."],
+        ["results/figures/*.png", "Dziewięć wykresów wygenerowanych do raportu."],
+        ["raport/Grochowski_Maciej - Turniej_Wine_Raport.docx", "Końcowy raport projektowy."],
+    ], "Spis najważniejszych plików i artefaktów projektu.")
     doc.add_paragraph(
         "Struktura katalogów: w katalogu głównym Turniej_Wine/ znajdują się skrypty "
         "benchmark.py i create_report.py oraz README.md i requirements.txt. Katalog results/ "
@@ -591,8 +620,8 @@ def build_report(
     _add_table(doc, ["Klasa API", "Status", "Konfiguracje", "Uzasadnienie"], [
         [r.api_class, r.status, int(r.configurations), r.justification]
         for r in registry.itertuples(index=False)
-    ], 6)
-    doc.add_heading("Aneks B. Wyniki foldow", level=1)
+    ], "Pełny rejestr 44 klas API wraz ze statusem i uzasadnieniami.", font_size=6)
+    doc.add_heading("Aneks B. Wyniki foldów", level=1)
     doc.add_paragraph(
         f"Kompletny plik results/folds.csv zawiera {len(folds)} wierszy "
         "(42 konfiguracje x 10 foldów), wybrane parametry oraz metryki. Poniżej przykład "
@@ -603,7 +632,8 @@ def build_report(
         [r.configuration, int(r.repeat), int(r.fold), _format(r.f1_macro, 4),
          _format(r.train_f1_macro, 4), r.best_params]
         for r in fold_excerpt.itertuples(index=False)
-    ], 6)
+    ], "Przykładowe wyniki per fold; pełne 420 wierszy znajdują się w results/folds.csv.",
+        font_size=6)
 
     report_path.parent.mkdir(parents=True, exist_ok=True)
     doc.save(report_path)
