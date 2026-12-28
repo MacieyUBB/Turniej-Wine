@@ -14,10 +14,9 @@ W PowerShell, z bieżącym katalogiem ustawionym na `Turniej_Wine`:
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python benchmark.py --jobs 4
-python create_report.py --author "Imię Nazwisko" --index "123456" --instructor "Prowadzący" `
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe benchmark.py --jobs 4
+.\.venv\Scripts\python.exe create_report.py --author "Imię Nazwisko" --index "123456" --instructor "Prowadzący" `
   --repository "URL repozytorium" --archive "Turniej_Wine.zip"
 ```
 
@@ -39,7 +38,7 @@ z wersjami wymaganymi do rejestru; użyte wersje są przypięte w tym pliku i za
 Szybki test instalacji używa wyłącznie części development:
 
 ```powershell
-python benchmark.py --smoke --out smoke_results
+.\.venv\Scripts\python.exe benchmark.py --smoke --out smoke_results
 ```
 
 ## Protokół
