@@ -351,15 +351,17 @@ def build_report(
         "jej nie wymagają. PCA służy tylko wizualizacji, nie jest wejściem klasyfikatorów."
     )
     _add_figure(doc, results / "figures", "01_classes.png", 1)
-    doc.add_paragraph("Wykres pokazuje oczekiwane liczebności po stratyfikowanym podziale.")
+    doc.add_paragraph("Rysunek 1 pokazuje oczekiwane liczebności po stratyfikowanym podziale.")
     _add_figure(doc, results / "figures", "02_correlation.png", 2)
     doc.add_paragraph(
-        "Korelacje wskazują współzmienność cech, ale nie dowodzą związków przyczynowych; "
+        "Rysunek 2 przedstawia korelacje cech, które wskazują współzmienność, "
+        "ale nie dowodzą związków przyczynowych; "
         "silne korelacje motywują ostrożność w interpretacji wkładów pojedynczych cech."
     )
     _add_figure(doc, results / "figures", "03_pca.png", 3)
     doc.add_paragraph(
-        "PCA pokazuje projekcję dwóch składowych po standaryzacji development. Widoczne skupienia "
+        "Rysunek 3 pokazuje projekcję dwóch składowych po standaryzacji development. "
+        "Widoczne skupienia "
         "są ilustracją, a nie oceną modelu ani redukcją cech w protokole klasyfikacji."
     )
 
@@ -380,7 +382,9 @@ def build_report(
     ]
     for filename, number, explanation in visual_notes:
         _add_figure(doc, results / "figures", filename, number)
-        doc.add_paragraph(explanation)
+        doc.add_paragraph(
+            f"Jak pokazuje rysunek {number}, {explanation[0].lower()}{explanation[1:]}"
+        )
 
     doc.add_heading("3. Klasyfikatory i protokół", level=1)
     doc.add_paragraph(
@@ -514,7 +518,8 @@ def build_report(
     ], "Średnie F1 treningowe, walidacyjne i luka dla każdej konfiguracji.", font_size=7)
     _add_figure(doc, results / "figures", "08_oof_confusion.png", 8)
     doc.add_paragraph(
-        "OOF składa się z 284 predykcji, bo każda z 142 próbek development trafia do walidacji "
+        "Rysunek 8 przedstawia macierz OOF. OOF składa się z 284 predykcji, "
+        "bo każda z 142 próbek development trafia do walidacji "
         "dwukrotnie; obserwacje nie są niezależne. Liczebność per klasa w poniższej tabeli "
         "obejmuje oba przebiegi walidacji."
     )
@@ -531,7 +536,8 @@ def build_report(
     ], "Metryki per klasa dla 284 predykcji OOF z dwóch powtórzeń CV.")
     _add_figure(doc, results / "figures", "09_test_confusion.png", 9)
     doc.add_paragraph(
-        "Luka trening-walidacja jest jednym z sygnałów, a nie dowodem przeuczenia; wynik 100% "
+        "Rysunek 9 przedstawia macierz pomyłek na teście. Luka trening-walidacja "
+        "jest jednym z sygnałów, a nie dowodem przeuczenia; wynik 100% "
         "na treningu sam w sobie nie przesądza o jakości. Pojedyncza pomyłka nie wskazuje "
         "przyczyny ani nie dowodzi błędnej etykiety."
     )
