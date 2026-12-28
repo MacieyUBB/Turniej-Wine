@@ -27,8 +27,7 @@ Pełny benchmark wykonuje zewnętrzną CV 5-fold x 2 powtórzenia, zagnieżdżon
 results/frozen_winner.json przed finalnym dopasowaniem i jednokrotną oceną na teście.
 
 Domyślne dane autora, numer indeksu, prowadzącego i adres repozytorium są już ustawione
-w create_report.py. Dla innego autora można nadpisać je argumentami --author, --index,
---instructor i --repository.
+w create_report.py.
 Generator tworzy:
 
     raport/Grochowski_Maciej - Turniej_Wine_Raport.docx

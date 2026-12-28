@@ -24,8 +24,7 @@ Pełny benchmark wykonuje zewnętrzną CV 5-fold × 2 powtórzenia, zagnieżdżo
 3-fold dla 42 konfiguracji i 160 kandydatów. Wybrana konfiguracja jest zapisywana do
 `results/frozen_winner.json` przed finalnym dopasowaniem i jednokrotną oceną na teście.
 Domyślne dane autora, numer indeksu, prowadzącego i adres repozytorium są już ustawione
-w `create_report.py`. Jeśli generujesz raport dla innej osoby, możesz nadpisać je argumentami
-`--author`, `--index`, `--instructor` i `--repository`.
+w `create_report.py`.
 Generator tworzy `raport/Grochowski_Maciej - Turniej_Wine_Raport.docx`. Aby utworzyć PDF,
 otwórz ten DOCX w Microsoft Word i wybierz
 **Plik > Eksportuj > Utwórz dokument PDF/XPS**. Zapisz go w katalogu `raport/` jako
