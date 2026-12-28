@@ -1,0 +1,2 @@
+configuration,rank,accuracy,precision_macro,recall_macro,f1_macro,best_params,development_samples,test_samples,final_search_seconds,test_predict_ms,test_evaluations
+Stacking,1,0.9444444444444444,0.9583333333333334,0.9333333333333332,0.9407407407407407,"{""model__final_estimator__C"": 0.1}",142,36,0.4009159000015643,2.223299999968731,1

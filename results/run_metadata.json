@@ -1,0 +1,30 @@
+{
+  "frozen_at": "2026-12-27T17:40:49+01:00",
+  "winner": "Stacking",
+  "ranking_rule": "mean external F1_macro descending, then mean accuracy descending, then configuration name ascending",
+  "selection_data": "development only; 5-fold x 2 repeats, random_state=2026",
+  "test_evaluation_started_after_freeze": true,
+  "git_commit": "not available: the workspace is not a Git repository",
+  "benchmark_sha256": "5f930040ca45dbc7d9c63ff8a6b0a21c055facd63bf95efc0e718536f8a8926a",
+  "scikit_learn": "1.8.0",
+  "python": "3.14.7",
+  "numpy": "2.3.5",
+  "pandas": "3.1.0",
+  "matplotlib": "3.11.2",
+  "development_samples": 142,
+  "test_samples": 36,
+  "api_class_count": 44,
+  "tested_api_count": 38,
+  "configuration_count": 42,
+  "candidate_count": 160,
+  "outer_cv": "RepeatedStratifiedKFold(n_splits=5, n_repeats=2, random_state=2026)",
+  "inner_cv": "StratifiedKFold(n_splits=3, shuffle=True, random_state=2026)",
+  "final_cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=2026)",
+  "jobs": 4,
+  "test_metrics": {
+    "accuracy": 0.9444444444444444,
+    "precision_macro": 0.9583333333333334,
+    "recall_macro": 0.9333333333333332,
+    "f1_macro": 0.9407407407407407
+  }
+}

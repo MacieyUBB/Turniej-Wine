@@ -1,0 +1,45 @@
+api_class,status,configurations,justification
+AdaBoostClassifier,Przetestowana,1,Drzewo wzmacniane; porownanie zespolu z pojedynczym drzewem.
+BaggingClassifier,Przetestowana,1,Bootstrapowe zespoly estymatorow; seed ustalony.
+BernoulliNB,Przetestowana,1,Dydaktyczny wariant binarny; standaryzacja ustala prog binarizacji.
+CalibratedClassifierCV,Przetestowana,1,Kalibracja LinearSVC; skalowanie jest wewnatrz estymatora kalibrujacego.
+CategoricalNB,Przetestowana,1,Dyskretyzacja kwantylowa wewnatrz Pipeline; dydaktyczne zalozenie kategorii.
+ClassifierChain,Poza rankingiem,0,Klasyfikacja wieloetykietowa; Wine ma jedna etykiete.
+ComplementNB,Przetestowana,1,Nieujemne cechy; wariant Bayesa dla danych zliczeniowych.
+DecisionTreeClassifier,Przetestowana,1,Punkt odniesienia dla modeli drzewiastych; jawny seed.
+DummyClassifier,Przetestowana,1,Punkt odniesienia bez uczenia relacji cecha-etykieta.
+ExtraTreeClassifier,Przetestowana,1,Pojedyncze drzewo z losowymi podzialami; jawny seed.
+ExtraTreesClassifier,Przetestowana,1,Zespol losowych drzew; liczba drzew ustalona.
+FixedThresholdClassifier,Poza rankingiem,0,Prog klasyfikacji binarnej; zbior Wine ma trzy klasy.
+GaussianNB,Przetestowana,1,GaussianNB na standaryzowanych cechach; warianty gladzenia.
+GaussianProcessClassifier,Przetestowana,1,Jadro bez optymalizacji; porownanie trzech jader RBF/Matern.
+GradientBoostingClassifier,Przetestowana,1,"Boosting drzew; stala liczba iteracji, strojone tempo uczenia."
+HistGradientBoostingClassifier,Przetestowana,1,Histogramowy boosting; porownanie tempa uczenia.
+KNeighborsClassifier,Przetestowana,1,Model odleglosciowy; siatka liczby sasiadow i wag.
+LabelPropagation,Przetestowana,1,Model polnadzorowany na w pelni oznaczonych foldach; strojone gamma.
+LabelSpreading,Przetestowana,1,Model polnadzorowany na w pelni oznaczonych foldach; strojone alpha.
+LinearDiscriminantAnalysis,Przetestowana,1,"Analiza dyskryminacyjna; ograniczone, poprawne kombinacje solvera i shrinkage."
+LinearSVC,Przetestowana,1,Liniowa granica decyzyjna; regularizacja C.
+LogisticRegression,Przetestowana,1,"Prosty, interpretowalny punkt odniesienia; regularizacja L2."
+LogisticRegressionCV,Poza rankingiem,0,Wewnetrzny dobor C; odpowiednik realizuje Pipeline z GridSearchCV.
+MLPClassifier,Przetestowana,1,Wielowarstwowy perceptron z solverem lbfgs; architektura stala.
+MultiOutputClassifier,Poza rankingiem,0,Wiele zmiennych docelowych; Wine ma jedna.
+MultinomialNB,Przetestowana,1,"Nieujemne cechy w [0,1]; wariant dydaktyczny modelu zliczeniowego."
+NearestCentroid,Przetestowana,1,Klasyfikacja wedlug centroidow; opcjonalne progowanie cech.
+NuSVC,Przetestowana,2,SVM RBF; wariant nu; wszystkie wartosci wykonalne dla foldow.; Wariant liniowego jadra NuSVC; parametr nu.
+OneVsOneClassifier,Przetestowana,1,Strategia jeden-na-jeden z liniowym SVM; preprocessing w bazowym Pipeline.
+OneVsRestClassifier,Przetestowana,1,Strategia jeden-na-reszte z liniowym SVM; preprocessing w bazowym Pipeline.
+OutputCodeClassifier,Przetestowana,1,Kodowanie wyjsc z liniowym SVM; rozmiar kodu strojony.
+PassiveAggressiveClassifier,Przetestowana,1,Model online zachowany dla kompletnosci; ostrzezenie deprecation raportowane.
+Perceptron,Przetestowana,1,Liniowy model bazowy; sila regularyzacji alpha.
+QuadraticDiscriminantAnalysis,Przetestowana,1,Granice kwadratowe; reg_param ogranicza niestabilnosc kowariancji.
+RadiusNeighborsClassifier,Przetestowana,1,Model zasiegu; brak sasiadow obsluguje etykieta najczestsza z treningu.
+RandomForestClassifier,Przetestowana,1,Las losowy bez skalowania; strojenie glebokosci i lisci.
+RidgeClassifier,Przetestowana,1,Liniowy punkt odniesienia; regularizacja alpha.
+RidgeClassifierCV,Poza rankingiem,0,Wewnetrzny dobor alpha; odpowiednik realizuje Pipeline z GridSearchCV.
+SGDClassifier,Przetestowana,1,Stochastyczny klasyfikator liniowy; funkcja straty ustalona.
+SVC,Przetestowana,4,SVM RBF; wspolna siatka C i gamma.; Wariant liniowego jadra SVC; osobna konfiguracja API SVC.; Wariant wielomianowego jadra SVC; stopien wielomianu.; Wariant sigmoidalnego jadra SVC; parametr C.
+SelfTrainingClassifier,Przetestowana,1,Wszystkie etykiety sa dostepne; demonstracja API bez korzysci z danych nieetykietowanych.
+StackingClassifier,Przetestowana,1,Stacking z pipeline'ami bazowymi i logistycznym meta-estymatorem.
+TunedThresholdClassifierCV,Poza rankingiem,0,Optymalizacja progu binarnego; zbior Wine ma trzy klasy.
+VotingClassifier,Przetestowana,1,Glosowanie twarde/miekkie; skladowe maja pipeline.

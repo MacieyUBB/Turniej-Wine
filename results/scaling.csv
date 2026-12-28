@@ -1,0 +1,41 @@
+model,label,fold,repeat,scaled,f1_macro
+knn,"KNN k=5, uniform",1,1,False,0.6641414141414141
+knn,"KNN k=5, uniform",1,1,True,0.9632850241545894
+knn,"KNN k=5, uniform",2,1,False,0.6318840579710145
+knn,"KNN k=5, uniform",2,1,True,0.9696342305037957
+knn,"KNN k=5, uniform",3,1,False,0.718930192614403
+knn,"KNN k=5, uniform",3,1,True,0.929514963880289
+knn,"KNN k=5, uniform",4,1,False,0.6827094474153298
+knn,"KNN k=5, uniform",4,1,True,0.9665831244778613
+knn,"KNN k=5, uniform",5,1,False,0.6683501683501684
+knn,"KNN k=5, uniform",5,1,True,0.9645191409897292
+knn,"KNN k=5, uniform",6,2,False,0.7439613526570049
+knn,"KNN k=5, uniform",6,2,True,0.9393939393939394
+knn,"KNN k=5, uniform",7,2,False,0.7175925925925926
+knn,"KNN k=5, uniform",7,2,True,1.0
+knn,"KNN k=5, uniform",8,2,False,0.7100168350168351
+knn,"KNN k=5, uniform",8,2,True,0.9645191409897292
+knn,"KNN k=5, uniform",9,2,False,0.7635697635697637
+knn,"KNN k=5, uniform",9,2,True,0.9665831244778613
+knn,"KNN k=5, uniform",10,2,False,0.7428571428571429
+knn,"KNN k=5, uniform",10,2,True,0.8927875243664717
+svc_rbf,"SVC RBF C=1, gamma=scale",1,1,False,0.5841269841269842
+svc_rbf,"SVC RBF C=1, gamma=scale",1,1,True,0.9632850241545894
+svc_rbf,"SVC RBF C=1, gamma=scale",2,1,False,0.667132867132867
+svc_rbf,"SVC RBF C=1, gamma=scale",2,1,True,1.0
+svc_rbf,"SVC RBF C=1, gamma=scale",3,1,False,0.5105868118572293
+svc_rbf,"SVC RBF C=1, gamma=scale",3,1,True,0.9658994032395567
+svc_rbf,"SVC RBF C=1, gamma=scale",4,1,False,0.5093035619351408
+svc_rbf,"SVC RBF C=1, gamma=scale",4,1,True,1.0
+svc_rbf,"SVC RBF C=1, gamma=scale",5,1,False,0.5110689437065149
+svc_rbf,"SVC RBF C=1, gamma=scale",5,1,True,1.0
+svc_rbf,"SVC RBF C=1, gamma=scale",6,2,False,0.594698377307073
+svc_rbf,"SVC RBF C=1, gamma=scale",6,2,True,1.0
+svc_rbf,"SVC RBF C=1, gamma=scale",7,2,False,0.5387205387205387
+svc_rbf,"SVC RBF C=1, gamma=scale",7,2,True,1.0
+svc_rbf,"SVC RBF C=1, gamma=scale",8,2,False,0.48148148148148145
+svc_rbf,"SVC RBF C=1, gamma=scale",8,2,True,0.9645191409897292
+svc_rbf,"SVC RBF C=1, gamma=scale",9,2,False,0.5456745311554748
+svc_rbf,"SVC RBF C=1, gamma=scale",9,2,True,1.0
+svc_rbf,"SVC RBF C=1, gamma=scale",10,2,False,0.5491698595146871
+svc_rbf,"SVC RBF C=1, gamma=scale",10,2,True,1.0
