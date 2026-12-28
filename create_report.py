@@ -654,10 +654,13 @@ def main() -> None:
         type=Path,
         default=Path("raport/Grochowski_Maciej - Turniej_Wine_Raport.docx"),
     )
-    parser.add_argument("--author", default="[uzupełnij: imię i nazwisko]")
-    parser.add_argument("--index", default="[uzupełnij: numer indeksu]")
-    parser.add_argument("--instructor", default="[uzupełnij: prowadzący]")
-    parser.add_argument("--repository", default="[uzupełnij: link do repozytorium]")
+    parser.add_argument("--author", default="Maciej Grochowski")
+    parser.add_argument("--index", default="66190")
+    parser.add_argument("--instructor", default="mgr inż. Jakub Krawczyk")
+    parser.add_argument(
+        "--repository",
+        default="https://github.com/MacieyUBB/Turniej-Wine",
+    )
     parser.add_argument("--archive", default="Turniej_Wine.zip")
     parser.add_argument("--publication-commit", default="[nie podano]")
     args = parser.parse_args()

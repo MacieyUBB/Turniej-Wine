@@ -16,15 +16,15 @@ W PowerShell, z bieżącym katalogiem ustawionym na `Turniej_Wine`:
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe benchmark.py --jobs 4
-.\.venv\Scripts\python.exe create_report.py --author "Imię Nazwisko" --index "123456" --instructor "Prowadzący" `
-  --repository "URL repozytorium" --archive "Turniej_Wine.zip"
+.\.venv\Scripts\python.exe create_report.py --publication-commit "SHA commita publikacji"
 ```
 
 Pełny benchmark wykonuje zewnętrzną CV 5-fold × 2 powtórzenia, zagnieżdżone strojenie
 3-fold dla 42 konfiguracji i 160 kandydatów. Wybrana konfiguracja jest zapisywana do
 `results/frozen_winner.json` przed finalnym dopasowaniem i jednokrotną oceną na teście.
-Domyślne argumenty `create_report.py` pozostawiają jawne pola do uzupełnienia na stronie
-tytułowej; podaj swoje dane w poleceniach powyżej, aby wygenerować gotową stronę tytułową.
+Domyślne dane autora, numer indeksu, prowadzącego i adres repozytorium są już ustawione
+w `create_report.py`. Jeśli generujesz raport dla innej osoby, możesz nadpisać je argumentami
+`--author`, `--index`, `--instructor` i `--repository`.
 Generator tworzy `raport/Grochowski_Maciej - Turniej_Wine_Raport.docx`. Aby utworzyć PDF,
 otwórz ten DOCX w Microsoft Word i wybierz
 **Plik > Eksportuj > Utwórz dokument PDF/XPS**. Zapisz go w katalogu `raport/` jako
